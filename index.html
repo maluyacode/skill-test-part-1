@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Manila FAME | The Philippines' Premier Design & Lifestyle Event
+    </title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+
+    <style>
+      /* --- BRAND VARIABLES & GLOBAL STYLES --- */
+      :root {
+        --brand-green: #1e392a;
+        --brand-gold: #c5a059;
+        --brand-gold-hover: #b08d4b;
+        --brand-cream: #f9f7f2;
+        --brand-text: #4a403a;
+        --brand-coral: #d66d58;
+      }
+
+      body {
+        font-family: "Lato", sans-serif;
+        color: var(--brand-text);
+        background-color: var(--brand-cream);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+      }
+
+      /* --- BUTTONS --- */
+      .btn-primary-fame {
+        background-color: var(--brand-gold);
+        border: none;
+        color: #fff;
+        padding: 12px 30px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        border-radius: 2px; /* Slightly sharp for elegance */
+      }
+
+      .btn-primary-fame:hover {
+        background-color: var(--brand-gold-hover);
+        transform: translateY(-2px);
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(197, 160, 89, 0.4);
+      }
+
+      .btn-outline-fame {
+        border: 2px solid var(--brand-green);
+        color: var(--brand-green);
+        padding: 10px 25px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-outline-fame:hover {
+        background-color: var(--brand-green);
+        color: #fff;
+      }
+
+      /* --- NAVBAR --- */
+      .navbar {
+        padding: 1rem 0;
+        transition:
+          background-color 0.3s ease,
+          padding 0.3s ease;
+      }
+
+      .navbar-brand {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff !important;
+        letter-spacing: 1px;
+      }
+
+      .nav-link {
+        color: rgba(255, 255, 255, 0.8) !important;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-right: 1rem;
+        transition: color 0.3s;
+      }
+
+      .nav-link:hover {
+        color: var(--brand-gold) !important;
+      }
+
+      .navbar-scrolled {
+        background-color: var(--brand-green);
+        padding: 0.5rem 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* --- HERO SECTION --- */
+      .hero-section {
+        background:
+          linear-gradient(rgba(30, 57, 42, 0.4), rgba(30, 57, 42, 0.6)),
+          url("https://images.unsplash.com/photo-1616464916356-3a777b2b60b1?q=80&w=2070&auto=format&fit=crop");
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        color: white;
+        position: relative;
+      }
+
+      .hero-content h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+      }
+
+      .hero-content p {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        font-weight: 300;
+      }
+
+      /* --- SECTION HEADERS --- */
+      .section-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+      }
+
+      .section-header span {
+        color: var(--brand-gold);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      .section-header h2 {
+        color: var(--brand-green);
+        font-size: 2.5rem;
+      }
+
+      /* --- WHY VISIT (Icons) --- */
+      .feature-card {
+        text-align: center;
+        padding: 2rem 1rem;
+        transition: transform 0.3s;
+        height: 100%;
+        background: white;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        border-bottom: 3px solid transparent;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        border-bottom: 3px solid var(--brand-gold);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .feature-icon {
+        font-size: 2.5rem;
+        color: var(--brand-gold);
+        margin-bottom: 1.5rem;
+      }
+
+      /* --- CATEGORIES --- */
+      .category-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 4px;
+        margin-bottom: 1.5rem;
+        aspect-ratio: 3/4;
+      }
+
+      .category-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+
+      .category-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(30, 57, 42, 0.9), transparent);
+        padding: 2rem 1.5rem;
+        color: white;
+        transition: all 0.3s;
+      }
+
+      .category-card:hover .category-img {
+        transform: scale(1.05);
+      }
+
+      .category-title {
+        font-size: 1.5rem;
+        margin-bottom: 0;
+        border-bottom: 2px solid var(--brand-gold);
+        display: inline-block;
+        padding-bottom: 5px;
+      }
+
+      /* --- EXHIBITOR CAROUSEL --- */
+      .exhibitor-card {
+        border: none;
+        background: white;
+        transition: all 0.3s;
+      }
+
+      .exhibitor-card img {
+        height: 300px;
+        object-fit: cover;
+        border-radius: 2px;
+      }
+
+      .exhibitor-info {
+        padding: 1.5rem 0;
+      }
+
+      .exhibitor-info h5 {
+        color: var(--brand-green);
+        margin-bottom: 0.25rem;
+      }
+
+      .exhibitor-info p {
+        font-size: 0.9rem;
+        color: #777;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* --- TESTIMONIALS --- */
+      .testimonial-section {
+        background-color: white;
+        padding: 5rem 0;
+      }
+
+      .testimonial-quote {
+        font-size: 1.5rem;
+        font-style: italic;
+        font-family: "Playfair Display", serif;
+        color: var(--brand-text);
+        margin-bottom: 1.5rem;
+      }
+
+      .testimonial-author {
+        font-weight: 700;
+        color: var(--brand-green);
+      }
+
+      .testimonial-role {
+        font-size: 0.9rem;
+        color: #888;
+      }
+
+      /* --- FINAL CTA --- */
+      .cta-section {
+        background-color: var(--brand-green);
+        color: white;
+        padding: 5rem 0;
+        text-align: center;
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232c4e3b' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      /* --- FOOTER --- */
+      footer {
+        background-color: #15291f;
+        color: #bbb;
+        padding: 4rem 0 2rem;
+        font-size: 0.9rem;
+      }
+
+      footer h5 {
+        color: white;
+        margin-bottom: 1.5rem;
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      footer a {
+        color: #bbb;
+        text-decoration: none;
+        transition: color 0.3s;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      footer a:hover {
+        color: var(--brand-gold);
+      }
+
+      .social-icons a {
+        display: inline-block;
+        margin-right: 1rem;
+        font-size: 1.2rem;
+      }
+
+      /* --- RESPONSIVE ADJUSTMENTS --- */
+      @media (max-width: 768px) {
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+        .section-header h2 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">MANILA FAME</a>
+        <button
+          class="navbar-toggler navbar-dark"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link" href="#why-visit">Why Visit</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#featured">Exhibitors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#categories">Categories</a>
+            </li>
+            <li class="nav-item ms-lg-3">
+              <a href="#register" class="btn btn-primary-fame"
+                >Register as Buyer</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8">
+            <div class="hero-content fade-in-up">
+              <h1>
+                Discover the Soul of <br /><span
+                  style="color: var(--brand-gold)"
+                  >Filipino Design</span
+                >
+              </h1>
+              <p class="lead text-white-50">
+                Source unique, handcrafted pieces at Manila FAME — the premier
+                trade show for quality craftsmanship and design innovation.
+              </p>
+              <div class="d-flex flex-wrap gap-3">
+                <a href="#register" class="btn btn-primary-fame btn-lg"
+                  >Get Your Free Buyer Pass</a
+                >
+                <a
+                  href="#categories"
+                  class="btn btn-outline-light rounded-1 px-4 py-3 text-uppercase fw-bold"
+                  style="letter-spacing: 1px; font-size: 0.9rem"
+                  >Explore Catalogue</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Why Visit Section -->
+    <section id="why-visit" class="py-5">
+      <div class="container py-5">
+        <div class="section-header">
+          <span>Benefits</span>
+          <h2>Why Visit Manila FAME?</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-3">
+            <div class="feature-card">
+              <i class="bi bi-people feature-icon"></i>
+              <h4>Source Directly</h4>
+              <p class="text-muted">
+                Connect directly with hundreds of top-tier Philippine
+                manufacturers and artisans without intermediaries.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="feature-card">
+              <i class="bi bi-lightbulb feature-icon"></i>
+              <h4>New Trends</h4>
+              <p class="text-muted">
+                Be the first to witness cutting-edge design innovations and
+                future-forward material manipulations.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="feature-card">
+              <i class="bi bi-tree feature-icon"></i>
+              <h4>Sustainable</h4>
+              <p class="text-muted">
+                Find products with a story, crafted from sustainable indigenous
+                materials and ethical practices.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="feature-card">
+              <i class="bi bi-award feature-icon"></i>
+              <h4>Exclusive Access</h4>
+              <p class="text-muted">
+                Gain VIP entry to curated showcases, industry talks, and
+                exclusive B2B networking events.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-5 bg-white">
+      <div class="container py-5">
+        <div class="section-header">
+          <span>Curated Sectors</span>
+          <h2>Event Categories</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="category-card">
+              <img
+                src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=2070&auto=format&fit=crop"
+                alt="Furniture"
+                class="category-img"
+              />
+              <div class="category-overlay">
+                <h3 class="category-title">Furniture & Home</h3>
+                <p class="mt-2 text-white-50">
+                  Modern artisanal pieces for living spaces.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="category-card">
+              <img
+                src="https://images.unsplash.com/photo-1679590988898-50c20140aec0?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Fashion"
+                class="category-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="category-overlay">
+                <h3 class="category-title">Fashion & Accessories</h3>
+                <p class="mt-2 text-white-50">
+                  Wearable art and handcrafted jewelry.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="category-card">
+              <img
+                src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=1780&auto=format&fit=crop"
+                alt="Lifestyle"
+                class="category-img"
+              />
+              <div class="category-overlay">
+                <h3 class="category-title">Gifts & Lifestyle</h3>
+                <p class="mt-2 text-white-50">
+                  Unique curated items for the modern soul.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Exhibitors Showcase -->
+    <section
+      id="featured"
+      class="py-5"
+      style="background-color: var(--brand-cream)"
+    >
+      <div class="container py-5">
+        <div class="section-header">
+          <span>Spotlight</span>
+          <h2>Featured Exhibitors</h2>
+        </div>
+
+        <!-- Simple Grid for Showcase (Replacing Complex Carousel for Reliability) -->
+        <div class="row g-4">
+          <div class="col-md-3 col-6">
+            <div class="exhibitor-card">
+              <img
+                src="https://plus.unsplash.com/premium_photo-1745198321272-6daece1ed42e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                class="img-fluid"
+                alt="Vito Selma"
+              />
+              <div class="exhibitor-info text-center">
+                <h5>Vito Selma</h5>
+                <p>Furniture</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="exhibitor-card">
+              <img
+                src="https://images.unsplash.com/photo-1616046229478-9901c5536a45?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                class="img-fluid"
+                alt="Hacienda Crafts"
+              />
+              <div class="exhibitor-info text-center">
+                <h5>Hacienda Crafts</h5>
+                <p>Home Decor</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="exhibitor-card">
+              <img
+                src="https://images.unsplash.com/photo-1671549634125-5cf1489836d9?q=80&w=952&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                class="img-fluid"
+                alt="Zarah Juan"
+              />
+              <div class="exhibitor-info text-center">
+                <h5>Zarah Juan</h5>
+                <p>Fashion</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="exhibitor-card">
+              <img
+                src="https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?q=80&w=2071&auto=format&fit=crop"
+                class="img-fluid"
+                alt="Schema"
+              />
+              <div class="exhibitor-info text-center">
+                <h5>Schema</h5>
+                <p>Lighting</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-5">
+          <a href="#" class="btn btn-outline-fame">View All Exhibitors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonial-section">
+      <div class="container">
+        <div
+          id="testimonialCarousel"
+          class="carousel slide text-center"
+          data-bs-ride="carousel"
+        >
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row justify-content-center">
+                <div class="col-lg-8">
+                  <i class="bi bi-quote fs-1 text-muted mb-3"></i>
+                  <p class="testimonial-quote">
+                    "Manila FAME is my go-to for finding unique textures and
+                    materials that I can't find anywhere else in Asia. The
+                    craftsmanship is world-class."
+                  </p>
+                  <div class="testimonial-author">Sarah Jenkins</div>
+                  <div class="testimonial-role">
+                    Sourcing Director, West Elm (USA)
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="row justify-content-center">
+                <div class="col-lg-8">
+                  <i class="bi bi-quote fs-1 text-muted mb-3"></i>
+                  <p class="testimonial-quote">
+                    "The sustainable design focus at FAME is exactly what our
+                    European customers are demanding. A beautifully curated
+                    show."
+                  </p>
+                  <div class="testimonial-author">Hans Müller</div>
+                  <div class="testimonial-role">
+                    Buyer, Nordic Living (Germany)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#testimonialCarousel"
+            data-bs-slide="prev"
+          >
+            <span
+              class="carousel-control-prev-icon bg-secondary rounded-circle"
+              aria-hidden="true"
+            ></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#testimonialCarousel"
+            data-bs-slide="next"
+          >
+            <span
+              class="carousel-control-next-icon bg-secondary rounded-circle"
+              aria-hidden="true"
+            ></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration CTA -->
+    <section id="register" class="cta-section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <h2 class="mb-4 text-white">Ready to Source the Extraordinary?</h2>
+            <p class="lead mb-5" style="opacity: 0.9">
+              Registration is free for qualified trade buyers. Secure your pass
+              today for seamless entry and exclusive benefits.
+            </p>
+            <a href="#" class="btn btn-primary-fame btn-lg px-5 py-3 shadow-lg"
+              >Register as a Buyer</a
+            >
+            <p class="mt-3 small text-white-50">
+              <i class="bi bi-lock-fill me-1"></i> Secure Registration •
+              Approval within 48 hours
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h4
+              class="text-white mb-4"
+              style="font-family: &quot;Playfair Display&quot;, serif"
+            >
+              MANILA FAME
+            </h4>
+            <p>
+              The Philippines' premier design and lifestyle event, organized by
+              CITEM (Center for International Trade Expositions and Missions).
+            </p>
+            <div class="social-icons mt-4">
+              <a href="#"><i class="bi bi-facebook"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+              <a href="#"><i class="bi bi-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-6">
+            <h5>Quick Links</h5>
+            <a href="#">About</a>
+            <a href="#">Exhibitors</a>
+            <a href="#">Buyer Info</a>
+            <a href="#">Media</a>
+          </div>
+          <div class="col-lg-2 col-6">
+            <h5>Categories</h5>
+            <a href="#">Furniture</a>
+            <a href="#">Home Décor</a>
+            <a href="#">Fashion</a>
+            <a href="#">Lifestyle</a>
+          </div>
+          <div class="col-lg-4">
+            <h5>Contact Us</h5>
+            <p class="mb-2">
+              <i class="bi bi-geo-alt me-2"></i> World Trade Center Metro Manila
+            </p>
+            <p class="mb-2">
+              <i class="bi bi-calendar me-2"></i> October 17-19, 2025
+            </p>
+            <p class="mb-2">
+              <i class="bi bi-envelope me-2"></i> manilafame@citem.com.ph
+            </p>
+          </div>
+        </div>
+        <div class="border-top border-secondary mt-5 pt-4 text-center">
+          <p class="mb-0">
+            &copy; 2025 Center for International Trade Expositions and Missions
+            (CITEM). All Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom Interactions Script -->
+    <script>
+      // Navbar scroll effect
+      window.addEventListener("scroll", function () {
+        const navbar = document.querySelector(".navbar");
+        if (window.scrollY > 50) {
+          navbar.classList.add("navbar-scrolled");
+        } else {
+          navbar.classList.remove("navbar-scrolled");
+        }
+      });
+
+      // Initialize Carousel with specific settings if needed
+      const myCarouselElement = document.querySelector("#testimonialCarousel");
+      const carousel = new bootstrap.Carousel(myCarouselElement, {
+        interval: 5000,
+        touch: true,
+      });
+    </script>
+  </body>
+</html>
